@@ -409,6 +409,7 @@ async function enviarGate(e) {
 
   const form = document.getElementById('gate-form');
   const data = new FormData(form);
+  window._pca_nombre = form.querySelector('[name="nombre"]').value.trim();
 
   try {
     await fetch('https://api.web3forms.com/submit', { method:'POST', body:data });
@@ -537,7 +538,9 @@ function buildPDF(){
   const para=(t,{size=10,color=INK,style='normal',w=CW,x=M,lh=1.38,gap=4}={})=>{d.setFont('helvetica',style);d.setFontSize(size);d.setTextColor(...color);const L=d.splitTextToSize(t,w);const h=L.length*size*lh;need(h);d.text(L,x,y+size);y+=h+gap;return h};
   header();
   d.setFont('helvetica','bold');d.setFontSize(20);d.setTextColor(...NAVY);d.text('Reporte de Autodiagnóstico PCA™',M,y+18);y+=28;
-  para('Pensamiento Crítico Aumentado™ · '+fecha,{size:9.5,color:GRAY,gap:14});
+  const nombre=window._pca_nombre||'';
+  const subline='Pensamiento Crítico Aumentado™'+(nombre?' · '+nombre:'')+' · '+fecha;
+  para(subline,{size:9.5,color:GRAY,gap:14});
   const cardY=y,cardH=118;d.setFillColor(...NAVY);d.roundedRect(M,cardY,CW,cardH,10,10,'F');
   d.setTextColor(201,214,245);d.setFont('helvetica','normal');d.setFontSize(9.5);d.text('Tu Índice PCA™',M+18,cardY+24);
   d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(44);d.text(String(tot),M+18,cardY+70);
@@ -579,7 +582,7 @@ function buildPDF(){
   d.setFont('helvetica','bold');d.setFontSize(13);d.setTextColor(255,255,255);d.text('Siguiente paso: Programa PCA™',M+18,y+24);
   d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(219,229,251);
   d.text(d.splitTextToSize('Convierte este diagnóstico en práctica: workbook de los 8 pilares, 10 plantillas de decisión, prompts por pilar y una lección en video por pilar.',CW-36),M+18,y+42);
-  d.setTextColor(...GREEN);d.setFont('helvetica','bold');d.text('nextgenopexco.com · osierra@nextgenopexco.com',M+18,y+68);y+=92;
+  d.setTextColor(...GREEN);d.setFont('helvetica','bold');d.text('nextgenopexco.com · contacto@nextgenopexco.com',M+18,y+68);y+=92;
   foot();
   return {blob:d.output('blob'),name:`Reporte_Autodiagnostico_PCA_${tot}.pdf`,doc:d};
 }
