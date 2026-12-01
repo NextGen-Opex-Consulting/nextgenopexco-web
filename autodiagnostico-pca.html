@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autodiagnóstico PCA™ — ¿Con cuánto criterio se toman las decisiones? | NextGen OPEX</title>
+<meta name="description" content="Evalúa tu Pensamiento Crítico Aumentado™ en 4 minutos. 16 preguntas, 8 pilares, resultado inmediato con tus prioridades y prompts de IA para esta semana. Gratuito.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nextgenopexco.com/autodiagnostico-pca.html">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+/* ===== NOC BASE ===== */
+:root { --azul:#1E3A8A; --verde:#6DBE45; --navy:#0D1B3E; --cyan:#00AEEF; }
+* { box-sizing:border-box; min-width:0; }
+html { scroll-behavior:smooth; }
+
+/* NAV */
+nav { background:linear-gradient(90deg,#2a5cc8,#1a3a8a); padding:0 64px; height:76px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; box-shadow:0 2px 20px rgba(0,0,0,.2); }
+nav img { height:56px; width:auto; }
+.nav-links { display:flex; gap:8px; align-items:center; }
+.nav-links a { color:rgba(255,255,255,.85); font-family:'Montserrat',sans-serif; font-size:13px; font-weight:600; text-decoration:none; padding:8px 16px; border-radius:6px; transition:background .2s; }
+.nav-links a:hover { background:rgba(255,255,255,.1); }
+.nav-links a.btn-nav { background:var(--verde); color:#fff; }
+.nav-links a.btn-nav:hover { background:#5aaa38; }
+
+/* NOC FOOTER */
+footer { background:#0D1B3E; padding:28px; text-align:center; }
+footer p { font-size:13px; color:rgba(255,255,255,.45); }
+footer a { color:rgba(255,255,255,.6); text-decoration:none; }
+footer a:hover { color:var(--verde); }
+
+/* ===== GATE OVERLAY ===== */
+#gate-overlay {
+  position:fixed; inset:0; z-index:9000;
+  background:rgba(6,14,45,.88);
+  backdrop-filter:blur(6px);
+  display:flex; align-items:center; justify-content:center;
+  padding:20px;
+}
+#gate-box {
+  background:#fff;
+  border-radius:20px;
+  padding:40px 44px;
+  max-width:460px;
+  width:100%;
+  box-shadow:0 32px 80px rgba(0,0,0,.5);
+  position:relative;
+}
+#gate-box .gate-icon {
+  width:56px; height:56px; border-radius:14px;
+  background:linear-gradient(135deg,#1E3A8A,#00AEEF);
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:20px;
+}
+#gate-box h2 {
+  font-family:'Montserrat',sans-serif; font-size:24px; font-weight:900;
+  color:#0D1B3E; margin:0 0 6px;
+}
+#gate-box .gate-sub {
+  font-size:14px; color:#4B5563; margin:0 0 24px; line-height:1.6;
+}
+#gate-box .gate-facts {
+  display:flex; gap:16px; flex-wrap:wrap; margin-bottom:28px;
+}
+#gate-box .gate-fact {
+  display:flex; align-items:center; gap:6px;
+  font-size:13px; color:#1E3A8A; font-weight:600;
+  font-family:'Montserrat',sans-serif;
+}
+#gate-box .gate-fact span { font-size:16px; }
+.gate-form { display:grid; gap:14px; }
+.gate-form label { font-size:12px; font-weight:700; font-family:'Montserrat',sans-serif; color:#374151; display:block; margin-bottom:4px; letter-spacing:.5px; text-transform:uppercase; }
+.gate-form input, .gate-form select {
+  width:100%; padding:11px 14px; border:1.5px solid #D1D5DB; border-radius:8px;
+  font-family:'Poppins',sans-serif; font-size:15px; color:#111827;
+  outline:none; transition:border-color .2s; background:#fff;
+}
+.gate-form input:focus, .gate-form select:focus { border-color:#1E3A8A; }
+.gate-form input::placeholder { color:#9CA3AF; }
+#gate-submit {
+  margin-top:4px; width:100%; padding:14px; border:none; border-radius:10px;
+  background:linear-gradient(90deg,#6DBE45,#14B5A0);
+  color:#06251a; font-family:'Montserrat',sans-serif; font-size:15px; font-weight:800;
+  cursor:pointer; transition:.2s;
+}
+#gate-submit:hover { filter:brightness(1.06); }
+#gate-submit:disabled { opacity:.6; cursor:default; }
+.gate-privacy { font-size:11px; color:#9CA3AF; text-align:center; margin-top:12px; }
+.gate-privacy a { color:#6DBE45; }
+
+/* ===== PCA QUIZ CSS (from original) ===== */
+:root {
+  color-scheme:light;
+  --bg:#f6f8fc; --paper:#ffffff; --ink:#111827; --soft:#4B5563;
+  --line:#dfe4ee; --navy:#1E3A8A; --navy2:#1E3A8A; --green:#6DBE45; --cyan:#00AEEF; --warn:#e0a526; --low:#e05a4f
+}
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 Poppins,system-ui,sans-serif; overflow-x:clip; }
+h1,h2,h3 { font-family:Montserrat,system-ui,sans-serif; line-height:1.08; margin:0; text-wrap:balance; }
+.band { padding:clamp(24px,4vw,56px) max(5vw,16px); }
+.wrap { max-width:1180px; margin:0 auto; }
+.top { background:var(--navy2); color:#fff; }
+.noca { display:block; width:100%; height:auto; filter:drop-shadow(0 18px 24px rgba(0,0,0,.28)); }
+.bubble { position:relative; background:#fff; color:#111827; border-radius:16px; padding:14px 18px; font-size:15px; line-height:1.45; box-shadow:0 10px 30px rgba(5,15,50,.25); max-width:340px; }
+.bubble b { font-family:Montserrat,sans-serif; color:#1E3A8A; }
+.bubble::after { content:""; position:absolute; left:36px; bottom:-12px; border:12px solid transparent; border-top-color:#fff; border-bottom:0; }
+.nocaHero { display:grid; justify-items:center; gap:14px; }
+.tip { display:grid; grid-template-columns:48px minmax(0,1fr); gap:12px; align-items:center; margin-top:18px; padding-top:14px; border-top:1px solid var(--line); font-size:14px; color:var(--soft); }
+.tip img { width:48px; height:auto; opacity:.7; }
+.resNoca { display:grid; grid-template-columns:120px minmax(0,1fr); gap:16px; align-items:center; }
+.resNoca img { width:120px; height:auto; opacity:.6; }
+.h2noca { display:flex; align-items:center; gap:14px; }
+.h2noca img { width:56px; height:auto; opacity:.7; }
+.ctaNoca { display:grid; grid-template-columns:minmax(0,1fr) 130px; gap:16px; align-items:center; }
+.ctaNoca img { width:130px; height:auto; opacity:.7; }
+img.framed { border-radius:24px; filter:none!important; box-shadow:0 0 0 6px rgba(255,255,255,.10), 0 18px 40px rgba(0,0,0,.35); }
+.hero { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:clamp(20px,4vw,56px); align-items:center; }
+.fig { position:relative; min-height:380px; aspect-ratio:1/1; max-height:520px; width:100%; }
+.fig>svg { position:absolute; inset:0; width:100%; height:100%; }
+.kicker { color:var(--green); font-weight:600; font-size:15px; margin-bottom:10px; }
+h1 { font-size:clamp(32px,4.6vw,50px); font-weight:800; }
+.lead { font-size:17px; color:#d6e0f7; max-width:34em; margin:16px 0 24px; }
+.btn { font:600 16px Poppins,sans-serif; min-height:48px; padding:12px 24px; border-radius:10px; border:2px solid transparent; cursor:pointer; background:linear-gradient(90deg,#7CC242,#14B5A0); color:#06251a; }
+.btn:hover { filter:brightness(1.06); }
+.btn:focus-visible, .opt:focus-visible, .ghost:focus-visible { outline:3px solid var(--cyan); outline-offset:2px; }
+.ghost { font:500 15px Poppins,sans-serif; min-height:44px; padding:10px 16px; border-radius:10px; background:transparent; border:1.5px solid rgba(255,255,255,.4); color:#fff; cursor:pointer; }
+.facts { display:flex; gap:18px; flex-wrap:wrap; color:#c9d6f5; font-size:14px; margin-top:18px; }
+.qcard { background:var(--paper); color:var(--ink); border-radius:16px; padding:clamp(20px,3vw,32px); box-shadow:0 18px 40px rgba(5,15,50,.25); }
+.qmeta { display:flex; justify-content:space-between; gap:10px; font-size:14px; color:var(--soft); margin-bottom:10px; }
+.qmeta b { color:var(--navy); font-family:Montserrat,sans-serif; }
+.prog { height:6px; background:var(--line); border-radius:6px; overflow:hidden; margin-bottom:20px; }
+.prog i { display:block; height:100%; background:var(--green); transition:width .3s; }
+.qtext { font-size:clamp(19px,2.2vw,23px); font-weight:500; line-height:1.4; margin:0 0 22px; }
+.opts { display:grid; gap:10px; }
+.opt { display:flex; align-items:center; gap:12px; width:100%; text-align:left; font:500 16px Poppins,sans-serif; min-height:50px; padding:10px 14px; border-radius:10px; border:1.5px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
+.opt span { flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--line); font-size:14px; font-weight:600; }
+.opt:hover { border-color:var(--cyan); }
+.opt.on { border-color:var(--navy); background:#e9efff; }
+.opt.on span { background:var(--navy); color:#fff; }
+.qnav { display:flex; justify-content:space-between; margin-top:18px; gap:10px; }
+.link { font:500 15px Poppins,sans-serif; background:none; border:0; color:var(--soft); cursor:pointer; min-height:44px; padding:0 4px; }
+.link:disabled { opacity:.35; cursor:default; }
+.res { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(20px,4vw,48px); align-items:center; }
+.score { font-family:Montserrat,sans-serif; font-weight:800; font-size:clamp(64px,10vw,112px); line-height:1; color:#fff; }
+.score small { font-size:.32em; color:#c9d6f5; font-weight:600; }
+.profile { font-size:clamp(24px,3vw,32px); font-weight:700; margin:10px 0 8px; color:var(--green); }
+.rows { display:grid; gap:12px; margin-top:8px; }
+.row { display:grid; grid-template-columns:150px minmax(0,1fr) 54px 110px; gap:12px; align-items:center; font-size:15px; }
+.bar { height:12px; border-radius:6px; background:var(--line); overflow:hidden; }
+.bar i { display:block; height:100%; border-radius:6px; }
+.num { text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
+.tag { font-size:13px; font-weight:600; padding:3px 10px; border-radius:20px; text-align:center; white-space:nowrap; }
+.t0 { background:#fde5e3; color:#9b2a21; }
+.t1 { background:#fdf1d6; color:#7a5a06; }
+.t2 { background:#e3f4da; color:#2f6b14; }
+h2 { font-size:clamp(26px,3vw,34px); margin-bottom:8px; }
+.sub { color:var(--soft); margin:0 0 22px; max-width:42em; }
+.cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.card { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:24px; }
+.card h3 { font-size:22px; margin:4px 0 6px; }
+.card .q { color:var(--navy); font-weight:600; margin:0 0 14px; }
+.card dt { font-weight:600; font-size:14px; color:var(--soft); margin-top:12px; }
+.card dd { margin:2px 0 0; }
+.prompt { background:#f1f5fd; border-left:3px solid var(--cyan); border-radius:8px; padding:12px 14px; font-size:15px; margin-top:6px; }
+.copy { font:600 14px Poppins,sans-serif; min-height:44px; margin-top:10px; padding:8px 14px; border-radius:8px; border:1.5px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
+.cta { background:var(--navy2); color:#fff; border-radius:18px; padding:clamp(24px,4vw,40px); display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:24px; align-items:center; }
+.cta p { color:#d6e0f7; margin:10px 0 0; }
+.cta ul { margin:0; padding-left:20px; color:#e8eefc; }
+.foot { color:var(--soft); font-size:13px; text-align:center; padding:24px 16px 40px; }
+[hidden] { display:none!important; }
+.scale { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:14px; }
+.scale>div { background:#f1f5fd; border-radius:14px; padding:16px 18px; min-height:96px; }
+.scale { --c0:#b4532a; --c1:#b7791f; --c2:#137a8c; --c3:#2f7d32; }
+.scale .r { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 8px; font-weight:700; font-size:15px; white-space:nowrap; }
+.scale .r span { font-weight:500; font-size:13px; }
+.scale b { display:block; font:700 18px/1.25 Montserrat,Poppins,sans-serif; color:var(--ink); margin-top:8px; }
+.scale .on { color:#fff; }
+.scale .on b { color:#fff; }
+
+@media(max-width:900px) {
+  nav { padding:0 24px; }
+}
+@media(max-width:760px) {
+  .resNoca { grid-template-columns:84px minmax(0,1fr); }
+  .resNoca img { width:84px; }
+  .ctaNoca { grid-template-columns:minmax(0,1fr) 96px; }
+  .ctaNoca img { width:96px; }
+  .hero, .res, .cards, .cta { grid-template-columns:minmax(0,1fr); }
+  .fig { min-height:300px; max-height:400px; }
+  .row { grid-template-columns:110px minmax(0,1fr) 44px; }
+  .row .tag { grid-column:2/4; justify-self:start; }
+}
+@media(max-width:700px) {
+  .scale { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:480px) {
+  #gate-box { padding:28px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== GATE OVERLAY ===== -->
+<div id="gate-overlay">
+  <div id="gate-box">
+    <div class="gate-icon">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+      </svg>
+    </div>
+    <h2>Autodiagnóstico PCA™</h2>
+    <p class="gate-sub">Evalúa tu Pensamiento Crítico Aumentado en 4 minutos. Resultado inmediato y gratuito.</p>
+    <div class="gate-facts">
+      <div class="gate-fact"><span>🎯</span> 8 pilares</div>
+      <div class="gate-fact"><span>❓</span> 16 preguntas</div>
+      <div class="gate-fact"><span>⚡</span> Sin costo</div>
+    </div>
+
+    <!-- Gate form -->
+    <div id="gate-form-wrap">
+      <form class="gate-form" id="gate-form" onsubmit="enviarGate(event)">
+        <input type="hidden" name="access_key" value="e1a6b5f0-dca3-425f-b3db-64f437427fa3">
+        <input type="hidden" name="subject" value="Acceso Autodiagnóstico PCA™ — NextGen OPEX">
+        <input type="hidden" name="from_name" value="Autodiagnóstico PCA Web">
+        <input type="checkbox" name="botcheck" style="display:none;">
+
+        <div>
+          <label>Nombre completo *</label>
+          <input type="text" name="nombre" placeholder="Tu nombre" required>
+        </div>
+        <div>
+          <label>Correo electrónico *</label>
+          <input type="email" name="correo" placeholder="tu@correo.com" required>
+        </div>
+        <div>
+          <label>Empresa u organización *</label>
+          <input type="text" name="empresa" placeholder="Nombre de tu empresa" required>
+        </div>
+        <div>
+          <label>¿Cuál es tu perfil? *</label>
+          <select name="perfil" required>
+            <option value="" disabled selected>Selecciona tu perfil</option>
+            <option value="Dueño / Empresario">Dueño / Empresario</option>
+            <option value="Director / Gerente">Director / Gerente</option>
+            <option value="Trabajador / Empleado">Trabajador / Empleado</option>
+            <option value="Emprendedor">Emprendedor</option>
+            <option value="Consultor">Consultor</option>
+            <option value="Estudiante">Estudiante</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+
+        <button type="submit" id="gate-submit">Acceder al Autodiagnóstico →</button>
+      </form>
+      <p class="gate-privacy">Al continuar aceptas nuestra <a href="aviso-privacidad.html">Política de Privacidad</a>. Sin spam.</p>
+    </div>
+
+    <!-- Success state -->
+    <div id="gate-success" style="display:none; text-align:center; padding:20px 0;">
+      <div style="width:56px;height:56px;border-radius:50%;background:#e3f4da;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6DBE45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3 style="font-family:Montserrat,sans-serif;font-size:20px;color:#0D1B3E;margin:0 0 8px;">¡Listo! Iniciando…</h3>
+      <p style="font-size:14px;color:#4B5563;margin:0;">Preparando tu diagnóstico.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NOC ANNOUNCEMENT BANNER ===== -->
+<div id="book-banner" style="background:linear-gradient(90deg,#0D1B3E 0%,#1a3270 50%,#0D1B3E 100%);padding:11px 48px 11px 20px;text-align:center;position:relative;z-index:200;border-bottom:1px solid rgba(109,190,69,.3);">
+  <p style="font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;color:#fff;margin:0;line-height:1.4;">
+    📚 <span style="color:#6DBE45;">¡ESTRENO!</span> &nbsp;Los 3 libros de la <strong>Trilogía del Liderazgo Operativo</strong> ya disponibles en <strong>Amazon Kindle</strong> &nbsp;
+    <a href="index.html#trilogia" style="background:#FF9900;color:#fff;padding:4px 14px;border-radius:20px;text-decoration:none;font-size:11px;font-weight:800;margin-left:8px;white-space:nowrap;">Ver libros →</a>
+  </p>
+  <button onclick="document.getElementById('book-banner').style.display='none'" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(255,255,255,.45);font-size:17px;cursor:pointer;line-height:1;padding:4px;" aria-label="Cerrar">✕</button>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a href="index.html"><img src="NextGen OPEX Consulting logo design sin fondo.png" alt="NextGen OPEX Consulting™"></a>
+  <div class="nav-links">
+    <a href="index.html">← Inicio</a>
+    <a href="pca.html">PCA™ Programa</a>
+    <a href="libro-pca.html">Libro PCA™</a>
+    <a href="index.html#contacto" class="btn-nav">Contáctanos</a>
+  </div>
+</nav>
+
+<!-- ===== QUIZ CONTENT ===== -->
+
+<!-- INTRO SECTION -->
+<section class="band top" id="intro">
+  <div class="wrap hero">
+    <div>
+      <div class="kicker">Autodiagnóstico gratuito · 4 minutos</div>
+      <h1>¿Con cuánto criterio se toman las decisiones donde tú trabajas?</h1>
+      <p class="lead">16 afirmaciones sobre cómo observas, cuestionas y decides. Al final verás tu nivel en cada uno de los 8 pilares de PCA™, tus dos prioridades y qué hacer con ellas esta semana, incluido cómo usar la IA en cada una.</p>
+      <button class="btn" id="start">Empezar el diagnóstico</button>
+      <div class="facts"><span>8 pilares</span><span>16 preguntas</span><span>Resultado inmediato</span></div>
+    </div>
+    <div class="fig" id="wheelIntro"></div>
+  </div>
+</section>
+
+<!-- QUIZ SECTION -->
+<section class="band top" id="quiz" hidden>
+  <div class="wrap hero">
+    <div class="qcard">
+      <div class="qmeta"><span>Pregunta <b id="qn">1</b> de 16</span><span id="qp">Realidad</span></div>
+      <div class="prog"><i id="bar" style="width:0%"></i></div>
+      <p class="qtext" id="qt"></p>
+      <div class="opts" id="opts" role="radiogroup" aria-label="Frecuencia"></div>
+      <div class="qnav"><button class="link" id="back">← Anterior</button><button class="link" id="restart1">Reiniciar</button></div>
+      <div class="tip">
+        <img src="NextGen OPEX Consulting logo design sin fondo.png" alt="NextGen OPEX">
+        <span><b style="color:var(--ink)">Tip:</b> si dudas entre dos opciones, elige la más baja. Un diagnóstico generoso no sirve para decidir.</span>
+      </div>
+    </div>
+    <div class="fig" id="wheelQuiz"></div>
+  </div>
+</section>
+
+<!-- RESULTS SECTION -->
+<div id="result" hidden>
+  <section class="band top">
+    <div class="wrap res">
+      <div>
+        <div class="resNoca">
+          <img id="nocaUp" src="NextGen OPEX Consulting logo design sin fondo.png" alt="NextGen OPEX" hidden>
+          <img id="nocaDown" src="NextGen OPEX Consulting logo design sin fondo.png" alt="NextGen OPEX">
+          <div>
+            <div class="kicker">Tu Índice PCA™</div>
+            <div class="score" id="score">0<small> / 100</small></div>
+            <div class="profile" id="profile"></div>
+          </div>
+        </div>
+        <p class="lead" id="profileText" style="margin-bottom:18px"></p>
+        <p id="pdfMsg" role="status" style="min-height:1.2em;margin:0 0 8px;font-size:14px;color:var(--soft)"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="pdfBtn">Descargar reporte PDF</button>
+          <button class="ghost" id="copyAll">Copiar mis resultados</button>
+          <button class="ghost" id="restart2">Repetir el diagnóstico</button>
+        </div>
+      </div>
+      <div class="fig" id="wheelRes"></div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-bottom:0"><div class="wrap">
+    <h2>Dónde estás en la escala</h2>
+    <div class="scale" id="scale"></div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>Tu lectura por pilar</h2>
+    <p class="sub">Cada pilar responde a una pregunta que debería hacerse antes de decidir. Menos de 40 es un punto ciego; de 40 a 69, un pilar en desarrollo; 70 o más, una fortaleza.</p>
+    <div class="rows" id="rows"></div>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="h2noca">
+      <img src="NextGen OPEX Consulting logo design sin fondo.png" alt="NextGen OPEX">
+      <h2 id="prioTitle">Tus dos prioridades</h2>
+    </div>
+    <p class="sub">Los dos pilares con menor puntaje. No hace falta activar los ocho en cada decisión; hace falta que no se quede sin hacer la pregunta que sí importaba.</p>
+    <div class="cards" id="cards"></div>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap cta">
+    <div>
+      <h2 style="color:#fff">Siguiente paso: Programa PCA™</h2>
+      <p>Convierte este diagnóstico en práctica diaria con el programa completo de Pensamiento Crítico Aumentado™.</p>
+      <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="pca.html" style="display:inline-block;background:#6DBE45;color:#fff;font-family:Montserrat,sans-serif;font-size:14px;font-weight:800;padding:12px 24px;border-radius:8px;text-decoration:none;">Ver Programa PCA™ →</a>
+        <a href="libro-pca.html" style="display:inline-block;background:transparent;border:2px solid rgba(255,255,255,.4);color:rgba(255,255,255,.85);font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;padding:11px 20px;border-radius:8px;text-decoration:none;">Libro PCA™ en Amazon</a>
+      </div>
+    </div>
+    <ul style="color:#e8eefc; line-height:2;">
+      <li>Workbook de los 8 pilares</li>
+      <li>Biblioteca de prompts por pilar y por rol de IA</li>
+      <li>10 plantillas de decisión</li>
+      <li>Mapa de los 8 pilares (PDF)</li>
+    </ul>
+  </div></section>
+</div>
+
+<!-- ===== NOC FOOTER ===== -->
+<footer>
+  <p>© 2026 NextGen OPEX Consulting™ &nbsp;|&nbsp; <a href="index.html">Inicio</a> &nbsp;|&nbsp; <a href="pca.html">Programa PCA™</a> &nbsp;|&nbsp; <a href="libro-pca.html">Libro PCA™</a> &nbsp;|&nbsp; <a href="recursos.html">Recursos</a> &nbsp;|&nbsp; <a href="aviso-privacidad.html">Aviso de Privacidad</a></p>
+</footer>
+
+<!-- WhatsApp -->
+<a href="https://wa.me/528135888025?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20NextGen%20OPEX%20Consulting" target="_blank" aria-label="WhatsApp"
+   style="position:fixed;bottom:24px;left:24px;z-index:9999;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.5);text-decoration:none;">
+  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.535 5.858L.057 23.428a.75.75 0 00.916.916l5.57-1.478A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.726 9.726 0 01-4.953-1.355l-.355-.211-3.676.975.975-3.565-.229-.368A9.718 9.718 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+</a>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+/* ---- GATE ---- */
+async function enviarGate(e) {
+  e.preventDefault();
+  const btn = document.getElementById('gate-submit');
+  btn.disabled = true;
+  btn.textContent = 'Procesando…';
+
+  const form = document.getElementById('gate-form');
+  const data = new FormData(form);
+
+  try {
+    await fetch('https://api.web3forms.com/submit', { method:'POST', body:data });
+  } catch(err) {
+    console.log('web3forms (no crítico):', err);
+  }
+
+  // Show success then hide overlay
+  document.getElementById('gate-form-wrap').style.display = 'none';
+  document.getElementById('gate-success').style.display = 'block';
+
+  setTimeout(() => {
+    document.getElementById('gate-overlay').style.opacity = '0';
+    document.getElementById('gate-overlay').style.transition = 'opacity .4s';
+    setTimeout(() => {
+      document.getElementById('gate-overlay').style.display = 'none';
+    }, 400);
+  }, 800);
+}
+
+/* ---- PCA QUIZ ---- */
+{
+const P=[
+{n:'Realidad',q:'¿Qué está pasando realmente?',it:['Antes de decidir sobre un problema operativo, voy (o envío a alguien) a verlo donde ocurre, en lugar de confiar solo en el reporte.','Cuando un indicador mejora o empeora de golpe, compruebo con hechos de la operación que el número refleje lo que de verdad pasa.'],
+ b:'Decides sobre la versión resumida de la operación. Cada nivel entre el piso y la junta suaviza un poco el dato.',a:'Elige un indicador que discutirás esta semana y ve a ver dónde se genera antes de la junta. Anota tres cosas que el reporte no dice.',ia:'IA como espejo',p:'Te paso el reporte de [indicador] y lo que observé en piso: [notas]. Señala dónde no coinciden y qué preguntas debería hacer para confirmar cuál versión es la real.'},
+{n:'Problema correcto',s:'Problema',q:'¿Estamos resolviendo lo correcto?',it:['Antes de aprobar una solución, verificamos si ataca la causa o solo el síntoma más visible.','Cuando un problema reaparece, revisamos si lo definimos mal, en lugar de repetir la misma solución con más esfuerzo.'],
+ b:'Resuelves rápido el síntoma más visible y el problema regresa con otro nombre.',a:'Toma un problema que ya se "resolvió" antes y escribe qué pasaría si la solución funcionara perfecto. Si el problema de fondo sigue, estaba mal definido.',ia:'IA como analista',p:'Así plantea mi equipo el problema: [problema]. Reformúlalo de tres maneras distintas, separa síntomas de posibles causas y dime qué dato me falta para elegir la definición correcta.'},
+{n:'Sesgos',q:'¿Qué distorsiona nuestro juicio?',it:['En las juntas, alguien busca activamente la evidencia que contradice la explicación favorita.','Reconozco cuándo la primera cifra o la opinión del más experimentado está condicionando la conclusión de todos.'],
+ b:'Gana la explicación que más convence a la sala, aunque nadie haya buscado lo que la contradice.',a:'En tu próxima junta, asigna a una persona el rol explícito de buscar evidencia en contra de la conclusión favorita.',ia:'IA como cuestionador',p:'Esta es nuestra conclusión y la evidencia que la apoya: [texto]. Actúa como abogado del diablo: dime qué evidencia tendría que existir si estuviéramos equivocados y qué sesgos podrían estar influyendo.'},
+{n:'Razonamiento',q:'¿La conclusión se sostiene?',it:['Las afirmaciones como "la productividad está baja" se convierten en datos concretos (cuánto, dónde, desde cuándo) antes de actuar.','Podemos explicar qué evidencia, qué supuestos y qué lógica sostienen cada decisión importante.'],
+ b:'Se aprueban frases sin cifra, lugar ni fecha, y la solución hereda esa vaguedad.',a:'Reescribe una afirmación que escuches esta semana con cuánto, dónde y desde cuándo. Si nadie puede completarla, todavía no es un diagnóstico.',ia:'IA como auditora de estándares',p:'Evalúa este argumento con estándares de claridad, precisión, relevancia, profundidad y lógica: [argumento]. Marca dónde falla cada uno y qué evidencia lo haría defendible.'},
+{n:'Alternativas',q:'¿Qué opciones no estamos viendo?',it:['Antes de decidir, comparamos al menos dos o tres opciones reales, no solo la primera propuesta razonable.','Dedicamos tiempo explícito a buscar opciones que nadie había considerado.'],
+ b:'La primera solución razonable se vuelve la única. Una sola opción no es una decisión; es una reacción.',a:'Antes de aprobar la próxima propuesta, pide dos alternativas más, incluida una que cueste menos de la mitad.',ia:'IA como generadora de alternativas',p:'Necesitamos resolver [problema] con estas restricciones: [restricciones]. Propón cinco alternativas muy distintas entre sí, incluida una de bajo costo y una que elimine el problema en lugar de controlarlo.'},
+{n:'Sistema',q:'¿Cómo se conecta todo?',it:['Antes de cambiar algo en un área, analizamos cómo afectará a las áreas que dependen de ella.','Cuando un problema aparece en un área, buscamos si su origen está en otra parte del proceso.'],
+ b:'Mejoras un área y el problema se muda a la de al lado.',a:'Dibuja en una hoja las áreas que tocan el problema que más te preocupa y marca qué decisión de cada una afecta a las demás.',ia:'IA como modeladora sistémica',p:'Describe cómo se conectan [área A], [área B] y [área C] en este problema: [descripción]. Identifica ciclos de causa y efecto y qué consecuencia no intencional tendría cambiar solo una de ellas.'},
+{n:'Incertidumbre',q:'¿Qué puede salir mal?',it:['Antes de aprobar un plan, nos preguntamos qué tendría que pasar para que fracase.','Nuestros planes incluyen señales de alerta y un plan B por si los supuestos no se cumplen.'],
+ b:'Los planes funcionan solo si todo sale como se planeó. Cuando algo cambia, no hay señal temprana ni plan B.',a:'Haz un pre-mortem de 15 minutos: supongan que el plan fracasó dentro de seis meses y escriban por qué.',ia:'IA como simuladora de riesgos',p:'Este es nuestro plan: [plan]. Imagina que fracasó en seis meses. Dame los cinco escenarios más probables, la señal temprana de cada uno y qué haríamos si aparece.'},
+{n:'Acción',q:'¿Qué haremos y cómo aprenderemos?',it:['Cada decisión importante termina con un responsable, una fecha y una forma de medir el resultado.','Después de ejecutar, revisamos qué funcionó y qué no, y dejamos registro de lo aprendido.'],
+ b:'Las juntas terminan en acuerdos sin dueño ni fecha, y lo aprendido se va con quien lo vivió.',a:'Revisa los acuerdos de tu última junta: cada uno necesita responsable, fecha y forma de medir. Completa los que falten.',ia:'IA como documentadora del aprendizaje',p:'Con estas notas de la junta: [notas], arma la lista de acuerdos con responsable, fecha y métrica, y una bitácora breve de lo que aprendimos y lo que haríamos distinto.'}
+];
+const SC=['Nunca','Rara vez','A veces','Casi siempre','Siempre'];
+const Q=P.flatMap((p,i)=>p.it.map(t=>({t,pi:i})));
+const KEY='pca-autodiag-v1';
+let ans=new Array(16).fill(null),idx=0;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.ans)&&s.ans.length===16){ans=s.ans;idx=Math.min(s.idx||0,15)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({ans,idx}))}catch(e){}};
+const $=id=>document.getElementById(id);
+const short=p=>p.s||p.n;
+const pScore=i=>{const a=ans[2*i],b=ans[2*i+1];return a==null||b==null?null:Math.round((a+b-2)/8*100)};
+const lvl=s=>s<40?0:s<70?1:2;const LV=['Punto ciego','En desarrollo','Fortaleza'];const LC=['var(--low)','var(--warn)','var(--green)'];
+
+function wheel(el,mode){
+  const draw=()=>{
+    const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+    const small=W<380,cx=W/2,cy=H/2,R=Math.max(60,Math.min(W/2-(small?64:108),H/2-30)),r0=R*0.24;
+    const pt=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+    const arc=(ra,rb,a0,a1)=>{const[x0,y0]=pt(rb,a0),[x1,y1]=pt(rb,a1),[x2,y2]=pt(ra,a1),[x3,y3]=pt(ra,a0);return `M${x0} ${y0}A${rb} ${rb} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${ra} ${ra} 0 0 0 ${x3} ${y3}Z`};
+    let s='';const cur=Q[idx]?Q[idx].pi:-1;
+    if(mode==='res'){[25,50,75,100].forEach(v=>{s+=`<circle cx="${cx}" cy="${cy}" r="${r0+(R-r0)*v/100}" fill="none" stroke="rgba(255,255,255,.18)" stroke-dasharray="${v===100?'0':'3 4'}"/>`});}
+    P.forEach((p,i)=>{
+      const a0=-Math.PI/2+i*Math.PI/4+0.025,a1=a0+Math.PI/4-0.05,am=(a0+a1)/2;
+      let fill='rgba(255,255,255,.10)',stroke='rgba(255,255,255,.28)',rb=R;
+      if(mode==='quiz'){const done=ans[2*i]!=null&&ans[2*i+1]!=null;if(done){fill='rgba(109,190,69,.55)'}if(i===cur){fill='rgba(0,174,239,.75)';stroke='#fff'}}
+      if(mode==='intro'){fill=i%2?'rgba(0,174,239,.32)':'rgba(109,190,69,.42)'}
+      if(mode==='res'){const v=pScore(i)??0;s+=`<path d="${arc(r0,R,a0,a1)}" fill="rgba(255,255,255,.06)"/>`;rb=r0+(R-r0)*Math.max(v,4)/100;fill=LC[lvl(v)];stroke='rgba(255,255,255,.6)'}
+      s+=`<path d="${arc(r0,rb,a0,a1)}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
+      const[lx,ly]=pt(R+16,am),c=Math.cos(am),anchor=Math.abs(c)<0.25?'middle':c>0?'start':'end';
+      const label=small?short(p).slice(0,8):short(p);
+      s+=`<text x="${lx}" y="${ly+4}" text-anchor="${anchor}" font-family="Poppins,sans-serif" font-size="${small?11:13}" font-weight="${i===cur&&mode==='quiz'?600:500}" fill="${i===cur&&mode==='quiz'?'#fff':'#c9d6f5'}">${label}</text>`;
+      if(mode==='res'){const v=pScore(i)??0,[vx,vy]=pt((r0+rb)/2+(rb-r0<34?18:0),am);s+=`<text x="${vx}" y="${vy+4}" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="12" font-weight="700" fill="#fff">${v}</text>`}
+    });
+    s+=`<circle cx="${cx}" cy="${cy}" r="${r0-6}" fill="#fff"/><text x="${cx}" y="${cy+6}" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="${Math.max(14,r0*0.42)}" fill="#1E3A8A">PCA™</text>`;
+    el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ciclo de los 8 pilares PCA">${s}</svg>`;
+  };
+  if(el._ro)el._ro.disconnect();el._draw=draw;el._ro=new ResizeObserver(draw);el._ro.observe(el);draw();
+}
+
+function show(v){$('intro').hidden=v!=='intro';$('quiz').hidden=v!=='quiz';$('result').hidden=v!=='result';window.scrollTo(0,0)}
+function renderQ(){
+  const q=Q[idx];$('qn').textContent=idx+1;$('qp').textContent=`Pilar ${q.pi+1} · ${P[q.pi].n}`;
+  $('bar').style.width=(ans.filter(a=>a!=null).length/16*100)+'%';$('qt').textContent=q.t;
+  $('opts').innerHTML=SC.map((l,i)=>`<button class="opt${ans[idx]===i+1?' on':''}" role="radio" aria-checked="${ans[idx]===i+1}" data-v="${i+1}"><span>${i+1}</span>${l}</button>`).join('');
+  $('back').disabled=idx===0;wheel($('wheelQuiz'),'quiz');
+}
+function profileOf(t){return t<40?['Decisión reactiva','Las decisiones se toman con la primera explicación disponible. Cualquier pilar que actives tendrá un efecto inmediato.']:t<60?['Criterio intermitente','Hay buenas prácticas, pero dependen de quién esté en la sala y de cuánta prisa haya.']:t<80?['Criterio en construcción','La mayoría de las preguntas correctas se hacen. Falta que sean hábito y no excepción.']:['Criterio aumentado','Tu forma de decidir ya es disciplinada. El siguiente paso es llevarla al equipo y a la operación: eso es IOA™.']}
+function renderR(){
+  const sc=P.map((_,i)=>pScore(i));const tot=Math.round(sc.reduce((a,b)=>a+b,0)/8);const[pn,pt]=profileOf(tot);
+  $('score').innerHTML=`${tot}<small> / 100</small>`;$('nocaUp').hidden=tot<60;$('nocaDown').hidden=tot>=60;$('profile').textContent=pn;$('profileText').textContent=pt;
+  {const PF=[[0,39,'Decisión reactiva','#b4532a'],[40,59,'Criterio intermitente','#b7791f'],[60,79,'Criterio en construcción','#137a8c'],[80,100,'Criterio aumentado','#2f7d32']];
+   $('scale').innerHTML=PF.map(([a,b,n,c])=>{const on=tot>=a&&tot<=b,k=PF.findIndex(x=>x[0]===a);return `<div class="${on?'on':''}" style="${on?'background:'+c:''}"><div class="r" style="color:${on?'#fff':'var(--c'+k+')'}">${a} a ${b}${on?'<span>Tú estás aquí</span>':''}</div><b>${n}</b></div>`}).join('')}
+  $('rows').innerHTML=P.map((p,i)=>{const v=sc[i],l=lvl(v);return `<div class="row"><b>${i+1}. ${p.n}</b><div class="bar" role="img" aria-label="${v} de 100"><i style="width:${Math.max(v,2)}%;background:${LC[l]}"></i></div><span class="num">${v}</span><span class="tag t${l}">${LV[l]}</span></div>`}).join('');
+  const order=P.map((_,i)=>i).sort((a,b)=>sc[a]-sc[b]||a-b).slice(0,2);
+  $('prioTitle').textContent=sc[order[1]]>=70?'Dónde seguir creciendo':'Tus dos prioridades';
+  $('cards').innerHTML=order.map(i=>{const p=P[i];return `<article class="card"><span class="tag t${lvl(sc[i])}">Pilar ${i+1} · ${sc[i]}/100</span><h3>${p.n}</h3><p class="q">${p.q}</p><dl><dt>Qué pasa cuando falta</dt><dd>${p.b}</dd><dt>Acción para esta semana</dt><dd>${p.a}</dd><dt>${p.ia}: prompt para empezar</dt><dd><div class="prompt">${p.p}</div><button class="copy" data-c="${i}">Copiar prompt</button></dd></dl></article>`}).join('');
+  wheel($('wheelRes'),'res');
+}
+async function copy(txt,btn){const o=btn.textContent;try{await navigator.clipboard.writeText(txt);btn.textContent='Copiado'}catch(e){btn.textContent='No se pudo copiar'}setTimeout(()=>btn.textContent=o,1800)}
+function choose(v){ans[idx]=v;save();if(idx<15){idx++;save();renderQ()}else if(ans.every(a=>a!=null)){show('result');renderR()}else{idx=ans.findIndex(a=>a==null);renderQ()}}
+function restart(){ans=new Array(16).fill(null);idx=0;save();show('quiz');renderQ()}
+
+$('start').addEventListener('click',()=>{show('quiz');renderQ()});
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)choose(+b.dataset.v)});
+document.addEventListener('keydown',e=>{if(!$('quiz').hidden&&e.key>='1'&&e.key<='5')choose(+e.key)});
+$('back').addEventListener('click',()=>{if(idx>0){idx--;save();renderQ()}});
+$('restart1').addEventListener('click',restart);$('restart2').addEventListener('click',restart);
+$('cards').addEventListener('click',e=>{const b=e.target.closest('.copy');if(b)copy(P[+b.dataset.c].p,b)});
+$('copyAll').addEventListener('click',e=>{const sc=P.map((_,i)=>pScore(i));const tot=Math.round(sc.reduce((a,b)=>a+b,0)/8);copy(`Mi Índice PCA™: ${tot}/100 (${profileOf(tot)[0]})\n`+P.map((p,i)=>`${i+1}. ${p.n}: ${sc[i]} (${LV[lvl(sc[i])]})`).join('\n'),e.currentTarget)});
+
+/* ---- PDF ---- */
+async function getDL(){if(!(window.claude&&window.claude.use))return 'local';try{return await window.claude.use('downloads')}catch(e){return null}}
+function imgData(el,type){const c=document.createElement('canvas');c.width=el.naturalWidth;c.height=el.naturalHeight;const x=c.getContext('2d');if(type==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(el,0,0);return c.toDataURL(type,0.92)}
+function buildPDF(){
+  const {jsPDF}=window.jspdf;const d=new jsPDF({unit:'pt',format:'letter'});
+  const W=612,H=792,M=50,CW=W-2*M,NAVY=[30,58,138],TEAL=[20,181,160],GREEN=[109,190,69],GRAY=[75,85,99],INK=[17,24,39];
+  const LCR=[[224,90,79],[224,165,38],[109,190,69]];
+  const sc=P.map((_,i)=>pScore(i));const tot=Math.round(sc.reduce((a,b)=>a+b,0)/8);const[pn,pt]=profileOf(tot);
+  const order=P.map((_,i)=>i).sort((a,b)=>sc[a]-sc[b]||a-b).slice(0,2);
+  const fecha=new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+  let y=0,page=1;
+  const strip=()=>{d.setFillColor(...NAVY);d.rect(0,0,W/3,6,'F');d.setFillColor(...TEAL);d.rect(W/3,0,W/3,6,'F');d.setFillColor(...GREEN);d.rect(2*W/3,0,W/3+1,6,'F')};
+  const foot=()=>{d.setDrawColor(223,228,238);d.line(M,H-46,W-M,H-46);d.setFont('helvetica','normal');d.setFontSize(7.5);d.setTextColor(...GRAY);
+    d.text('Autodiagnóstico orientativo basado en la metodología PCA™. No es una evaluación psicométrica.',M,H-33);
+    d.text('© 2026 NextGen OPEX Consulting · PCA™ e IOA™ son marcas de Omar Sierra · nextgenopexco.com',M,H-22);d.text('Página '+page,W-M,H-22,{align:'right'})};
+  const header=()=>{strip();y=72};
+  const need=h=>{if(y+h>H-60){foot();d.addPage();page++;header()}};
+  const para=(t,{size=10,color=INK,style='normal',w=CW,x=M,lh=1.38,gap=4}={})=>{d.setFont('helvetica',style);d.setFontSize(size);d.setTextColor(...color);const L=d.splitTextToSize(t,w);const h=L.length*size*lh;need(h);d.text(L,x,y+size);y+=h+gap;return h};
+  header();
+  d.setFont('helvetica','bold');d.setFontSize(20);d.setTextColor(...NAVY);d.text('Reporte de Autodiagnóstico PCA™',M,y+18);y+=28;
+  para('Pensamiento Crítico Aumentado™ · '+fecha,{size:9.5,color:GRAY,gap:14});
+  const cardY=y,cardH=118;d.setFillColor(...NAVY);d.roundedRect(M,cardY,CW,cardH,10,10,'F');
+  d.setTextColor(201,214,245);d.setFont('helvetica','normal');d.setFontSize(9.5);d.text('Tu Índice PCA™',M+18,cardY+24);
+  d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(44);d.text(String(tot),M+18,cardY+70);
+  const tw=d.getTextWidth(String(tot));d.setFontSize(14);d.setTextColor(201,214,245);d.text('/ 100',M+24+tw,cardY+70);
+  d.setFontSize(15);d.setTextColor(...GREEN);d.text(pn,M+18,cardY+93);
+  d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(219,229,251);d.text(d.splitTextToSize(pt,CW-40),M+18,cardY+107);
+  y=cardY+cardH+22;
+  d.setFont('helvetica','bold');d.setFontSize(13);d.setTextColor(...NAVY);d.text('Tu lectura por pilar',M,y+12);y+=20;
+  para('Menos de 40 es un punto ciego; de 40 a 69, un pilar en desarrollo; 70 o más, una fortaleza.',{size:9,color:GRAY,gap:8});
+  const bx=M+150,bw=CW-150-128;
+  P.forEach((p,i)=>{const v=sc[i],l=lvl(v);need(26);
+    d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor(...INK);d.text(`${i+1}. ${p.n}`,M,y+13);
+    d.setFillColor(233,238,248);d.roundedRect(bx,y+4,bw,11,5,5,'F');d.setFillColor(...LCR[l]);d.roundedRect(bx,y+4,Math.max(bw*v/100,8),11,5,5,'F');
+    d.setTextColor(...INK);d.text(String(v),bx+bw+10,y+13);
+    d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(...LCR[l].map(c=>Math.round(c*.75)));d.text(LV[l],bx+bw+36,y+13);y+=24});
+  y+=12;
+  need(100);d.setFont('helvetica','bold');d.setFontSize(13);d.setTextColor(...NAVY);d.text('Dónde estás en la escala',M,y+12);y+=22;
+  const PF=[[0,39,'Decisión reactiva'],[40,59,'Criterio intermitente'],[60,79,'Criterio en construcción'],[80,100,'Criterio aumentado']],PC=[[180,83,42],[183,121,31],[19,122,140],[47,125,50]];
+  const gw=(CW-18)/4;PF.forEach(([a,b,n],k)=>{const x=M+k*(gw+6),on=tot>=a&&tot<=b;
+    d.setFillColor(...(on?PC[k]:[241,245,253]));d.roundedRect(x,y,gw,54,7,7,'F');
+    d.setFont('helvetica','bold');d.setFontSize(9);d.setTextColor(...(on?[255,255,255]:PC[k]));d.text(`${a} a ${b}`,x+9,y+17);
+    d.setFontSize(9.5);d.setTextColor(...(on?[255,255,255]:INK));d.text(d.splitTextToSize(n,gw-18),x+9,y+32);
+    if(on){d.setFont('helvetica','normal');d.setFontSize(8);d.text('Tú estás aquí',x+gw-9,y+17,{align:'right'})}});
+  y+=72;
+  const ml=(t,size,w)=>{d.setFontSize(size);return d.splitTextToSize(t,w).length*size*1.38};
+  const prioH=i=>{const p=P[i],w=CW-10;d.setFont('helvetica','normal');return 20+ml(p.q,10,w)+6+9*1.38+1+ml(p.b,10,w)+6+9*1.38+1+ml(p.a,10,w)+6+9*1.38+3+ml(p.p,9.5,CW-34)+14+16};
+  need(20+40+prioH(order[0]));d.setFont('helvetica','bold');d.setFontSize(13);d.setTextColor(...NAVY);d.text(sc[order[1]]>=70?'Dónde seguir creciendo':'Tus dos prioridades',M,y+12);y+=20;
+  para('Los dos pilares con menor puntaje.',{size:9,color:GRAY,gap:10});
+  order.forEach(i=>{const p=P[i];need(prioH(i));
+    d.setFillColor(...TEAL);d.rect(M,y,3,16,'F');
+    d.setFont('helvetica','bold');d.setFontSize(12.5);d.setTextColor(...NAVY);d.text(`Pilar ${i+1} · ${p.n}  (${sc[i]}/100)`,M+10,y+12);y+=20;
+    para(p.q,{size:10,color:TEAL,style:'bold',x:M+10,w:CW-10,gap:6});
+    para('Qué pasa cuando falta',{size:9,color:GRAY,style:'bold',x:M+10,w:CW-10,gap:1});para(p.b,{size:10,x:M+10,w:CW-10,gap:6});
+    para('Acción para esta semana',{size:9,color:GRAY,style:'bold',x:M+10,w:CW-10,gap:1});para(p.a,{size:10,x:M+10,w:CW-10,gap:6});
+    para(p.ia+': prompt para empezar',{size:9,color:GRAY,style:'bold',x:M+10,w:CW-10,gap:3});
+    d.setFont('helvetica','normal');d.setFontSize(9.5);const L=d.splitTextToSize(p.p,CW-34);const h=L.length*9.5*1.38+14;need(h);
+    d.setFillColor(241,245,253);d.roundedRect(M+10,y,CW-10,h,6,6,'F');d.setFillColor(0,174,239);d.rect(M+10,y,3,h,'F');d.setTextColor(...INK);d.text(L,M+22,y+16);y+=h+16});
+  need(92);d.setFillColor(...NAVY);d.roundedRect(M,y,CW,80,10,10,'F');
+  d.setFont('helvetica','bold');d.setFontSize(13);d.setTextColor(255,255,255);d.text('Siguiente paso: Programa PCA™',M+18,y+24);
+  d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(219,229,251);
+  d.text(d.splitTextToSize('Convierte este diagnóstico en práctica: workbook de los 8 pilares, 10 plantillas de decisión, prompts por pilar y una lección en video por pilar.',CW-36),M+18,y+42);
+  d.setTextColor(...GREEN);d.setFont('helvetica','bold');d.text('nextgenopexco.com · osierra@nextgenopexco.com',M+18,y+68);y+=92;
+  foot();
+  return {blob:d.output('blob'),name:`Reporte_Autodiagnostico_PCA_${tot}.pdf`,doc:d};
+}
+$('pdfBtn').addEventListener('click',async e=>{const b=e.currentTarget,msg=$('pdfMsg'),o=b.textContent;msg.textContent='';
+  if(!window.jspdf){msg.textContent='No se pudo preparar el PDF. Revisa tu conexión y vuelve a intentarlo.';return}
+  b.disabled=true;b.textContent='Preparando…';
+  try{const r=buildPDF();const dl=await getDL();
+    if(dl==='local'){r.doc.save(r.name);msg.textContent='Listo: tu reporte se descargó.'}
+    else if(!dl){msg.textContent='Abre el Autodiagnóstico en tu navegador y vuelve a intentarlo.'}
+    else{try{await dl.save({filename:r.name,data:r.blob});msg.textContent='Listo: tu reporte se guardó.'}catch(err){msg.textContent='No se pudo guardar el reporte.'}}
+  }catch(err){msg.textContent='No se pudo preparar el PDF.'}
+  b.disabled=false;b.textContent=o});
+
+// Init
+wheel($('wheelIntro'),'intro');
+if(ans.every(a=>a!=null)){show('result');renderR()}else if(ans.some(a=>a!=null)){$('start').textContent='Continuar donde me quedé'}
+}
+</script>
+</body>
+</html>
